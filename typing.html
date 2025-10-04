@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>English Typing Test</title>
+  <style>body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f4f4;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+.container {
+  background: #fff;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  width: 500px;
+  text-align: center;
+}
+
+textarea {
+  width: 100%;
+  height: 120px;
+  padding: 10px;
+  margin-top: 15px;
+  font-size: 16px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  resize: none;
+}
+
+.info {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+button {
+  margin-top: 15px;
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+  border: none;
+  background-color: #007BFF;
+  color: white;
+  border-radius: 5px;
+}
+
+button:hover {
+  background-color: #0056b3;
+}
+
+#result {
+  margin-top: 15px;
+  font-size: 18px;
+  font-weight: bold;
+}
+</style>
+</head>
+<body>
+
+    <div class="container">
+       <label for=""> enter a costem pharse</label>
+        <textarea>
+
+        </textarea>
+    </div>
+  <div class="container">
+    <h1>English Typing Test</h1>
+    <p id="text-to-type">The quick brown fox jumps over the lazy dog.</p>
+    <textarea id="input-area" placeholder="Start typing here..." autofocus></textarea>
+    <div class="info">
+      <span>Time Left: <span id="time">60</span>s</span>
+      <span>Words Typed: <span id="words">0</span></span>
+    </div>
+    <button id="restart">Restart</button>
+    <p id="result"></p>
+  </div>
+
+  <script>const textToType = document.getElementById('text-to-type');
+const inputArea = document.getElementById('input-area');
+const timeLeft = document.getElementById('time');
+const wordsTyped = document.getElementById('words');
+const result = document.getElementById('result');
+const restartBtn = document.getElementById('restart');
+
+let time = 60; // seconds
+let timer = null;
+
+function startTimer() {
+  if(timer === null) {
+    timer = setInterval(() => {
+      if(time > 0) {
+        time--;
+        timeLeft.textContent = time;
+      } else {
+        clearInterval(timer);
+        timer = null;
+        calculateResult();
+        inputArea.disabled = true;
+      }
+    }, 1000);
+  }
+}
+
+function calculateResult() {
+  const typedText = inputArea.value.trim();
+  const wordsArray = typedText.split(/\s+/);
+  const wordCount = wordsArray.filter(word => word.length > 0).length;
+  wordsTyped.textContent = wordCount;
+  result.textContent = `Your typing speed: ${wordCount} WPM`;
+}
+
+inputArea.addEventListener('input', startTimer);
+
+restartBtn.addEventListener('click', () => {
+  clearInterval(timer);
+  timer = null;
+  time = 60;
+  timeLeft.textContent = time;
+  inputArea.value = '';
+  inputArea.disabled = false;
+  wordsTyped.textContent = '0';
+  result.textContent = '';
+});
+</script>
+</body>
+</html>

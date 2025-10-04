@@ -5,7 +5,7 @@ const app = express();
 app.use(express.json());
 
 // 1️⃣ Database connection
-const sequelize = new Sequelize("testdb", "root", "Sanoj@500r7", {
+const sequelize = new Sequelize("test1db", "root", "Sanoj@500r7", {
   host: "localhost",
   dialect: "mysql",
 });
